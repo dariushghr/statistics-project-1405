@@ -1,0 +1,589 @@
+{
+  "n_analysis": 5766,
+  "quality": {
+    "duplicate_SEQN": 0,
+    "bpq150_refused_or_dk": 3,
+    "bmi_min": 11.1,
+    "bmi_max": 68.9,
+    "bmi_lt_15": 3,
+    "bmi_ge_60": 13,
+    "sbp_min": 70.0,
+    "sbp_max": 215.0,
+    "sbp_n_readings": {
+      "1": 5,
+      "2": 15,
+      "3": 5746
+    },
+    "sbp_readings_diff_gt_20": 152,
+    "dbp_ge_sbp": 0,
+    "age_80_topcoded": 308,
+    "zero_mec_weight_in_pop": 0,
+    "pregnant_excluded": 41
+  },
+  "tables": {
+    "merge_log": [
+      {
+        "step": "DEMO_L (base)",
+        "rows": 11933,
+        "file_rows": NaN,
+        "matched_in_DEMO": NaN
+      },
+      {
+        "step": "+ BMX_L",
+        "rows": 11933,
+        "file_rows": 8860.0,
+        "matched_in_DEMO": 8860.0
+      },
+      {
+        "step": "+ BPXO_L",
+        "rows": 11933,
+        "file_rows": 7801.0,
+        "matched_in_DEMO": 7801.0
+      },
+      {
+        "step": "+ BPQ_L",
+        "rows": 11933,
+        "file_rows": 8501.0,
+        "matched_in_DEMO": 8501.0
+      }
+    ],
+    "flow": [
+      {
+        "criterion": "All DEMO participants",
+        "remaining": 11933,
+        "excluded": 0
+      },
+      {
+        "criterion": "Age >= 20",
+        "remaining": 7809,
+        "excluded": 4124
+      },
+      {
+        "criterion": "Examined at MEC (RIDSTATR = 2)",
+        "remaining": 6064,
+        "excluded": 1745
+      },
+      {
+        "criterion": "Not pregnant at exam",
+        "remaining": 6023,
+        "excluded": 41
+      },
+      {
+        "criterion": "BMI available",
+        "remaining": 5929,
+        "excluded": 94
+      },
+      {
+        "criterion": ">= 1 valid systolic reading",
+        "remaining": 5766,
+        "excluded": 163
+      }
+    ],
+    "missing": [
+      {
+        "variable": "BMI",
+        "missing": 94,
+        "percent": 1.6,
+        "of_n": 6023
+      },
+      {
+        "variable": "SBP reading 1",
+        "missing": 199,
+        "percent": 3.3,
+        "of_n": 6023
+      },
+      {
+        "variable": "SBP reading 2",
+        "missing": 206,
+        "percent": 3.4,
+        "of_n": 6023
+      },
+      {
+        "variable": "SBP reading 3",
+        "missing": 219,
+        "percent": 3.6,
+        "of_n": 6023
+      },
+      {
+        "variable": "SBP (mean of available)",
+        "missing": 199,
+        "percent": 3.3,
+        "of_n": 6023
+      },
+      {
+        "variable": "BPQ150 (raw)",
+        "missing": 3714,
+        "percent": 61.7,
+        "of_n": 6023
+      },
+      {
+        "variable": "BP medication (recoded)",
+        "missing": 7,
+        "percent": 0.1,
+        "of_n": 6023
+      }
+    ],
+    "missing_profile": [
+      {
+        "missing_bmi_or_sbp": false,
+        "n": 5766,
+        "mean_age": 54.0,
+        "pct_female": 54.6
+      },
+      {
+        "missing_bmi_or_sbp": true,
+        "n": 257,
+        "mean_age": 53.9,
+        "pct_female": 60.7
+      }
+    ],
+    "numeric_summary": [
+      {
+        "variable": "BMI (kg/m2)",
+        "n": 5766,
+        "mean": 29.73,
+        "sd": 7.15,
+        "median": 28.4,
+        "Q1": 24.7,
+        "Q3": 33.5,
+        "IQR": 8.8,
+        "min": 11.1,
+        "max": 68.9,
+        "skew": 1.11
+      },
+      {
+        "variable": "Systolic BP (mmHg)",
+        "n": 5766,
+        "mean": 122.97,
+        "sd": 17.99,
+        "median": 120.67,
+        "Q1": 110.67,
+        "Q3": 132.67,
+        "IQR": 22.0,
+        "min": 70.0,
+        "max": 215.0,
+        "skew": 0.9
+      },
+      {
+        "variable": "Diastolic BP (mmHg)",
+        "n": 5766,
+        "mean": 74.82,
+        "sd": 10.95,
+        "median": 74.0,
+        "Q1": 67.33,
+        "Q3": 81.33,
+        "IQR": 14.0,
+        "min": 34.0,
+        "max": 139.0,
+        "skew": 0.46
+      },
+      {
+        "variable": "Age (y)",
+        "n": 5766,
+        "mean": 54.02,
+        "sd": 17.03,
+        "median": 58.0,
+        "Q1": 39.0,
+        "Q3": 68.0,
+        "IQR": 29.0,
+        "min": 20.0,
+        "max": 80.0,
+        "skew": -0.3
+      }
+    ],
+    "raw_vs_weighted": [
+      {
+        "quantity": "Mean BMI (kg/m2)",
+        "unweighted": 29.73,
+        "weighted": 29.61,
+        "difference": -0.12
+      },
+      {
+        "quantity": "Mean systolic BP (mmHg)",
+        "unweighted": 122.97,
+        "weighted": 121.24,
+        "difference": -1.73
+      },
+      {
+        "quantity": "Mean age (y)",
+        "unweighted": 54.02,
+        "weighted": 49.05,
+        "difference": -4.97
+      },
+      {
+        "quantity": "% obese (BMI >= 30)",
+        "unweighted": 40.95,
+        "weighted": 40.14,
+        "difference": -0.81
+      },
+      {
+        "quantity": "% measured BP >= 130/80",
+        "unweighted": 41.9,
+        "weighted": 38.83,
+        "difference": -3.07
+      },
+      {
+        "quantity": "% taking BP medication",
+        "unweighted": 31.57,
+        "weighted": 25.11,
+        "difference": -6.46
+      },
+      {
+        "quantity": "% aged 60-80",
+        "unweighted": 46.05,
+        "weighted": 31.45,
+        "difference": -14.6
+      }
+    ],
+    "freq_bmi_cat": [
+      {
+        "level": "Underweight",
+        "n": 77,
+        "percent": 1.3,
+        "weighted_percent": 1.4
+      },
+      {
+        "level": "Normal",
+        "n": 1470,
+        "percent": 25.5,
+        "weighted_percent": 26.1
+      },
+      {
+        "level": "Overweight",
+        "n": 1858,
+        "percent": 32.2,
+        "weighted_percent": 32.3
+      },
+      {
+        "level": "Obese",
+        "n": 2361,
+        "percent": 40.9,
+        "weighted_percent": 40.1
+      }
+    ],
+    "freq_sex": [
+      {
+        "level": "Female",
+        "n": 3147,
+        "percent": 54.6,
+        "weighted_percent": 50.7
+      },
+      {
+        "level": "Male",
+        "n": 2619,
+        "percent": 45.4,
+        "weighted_percent": 49.3
+      }
+    ],
+    "freq_age_grp": [
+      {
+        "level": "20-39",
+        "n": 1444,
+        "percent": 25.0,
+        "weighted_percent": 34.5
+      },
+      {
+        "level": "40-59",
+        "n": 1667,
+        "percent": 28.9,
+        "weighted_percent": 34.1
+      },
+      {
+        "level": "60-80",
+        "n": 2655,
+        "percent": 46.0,
+        "weighted_percent": 31.5
+      }
+    ],
+    "freq_race": [
+      {
+        "level": "NH White",
+        "n": 3434,
+        "percent": 59.6,
+        "weighted_percent": 60.8
+      },
+      {
+        "level": "NH Black",
+        "n": 679,
+        "percent": 11.8,
+        "weighted_percent": 10.6
+      },
+      {
+        "level": "Other Hispanic",
+        "n": 574,
+        "percent": 10.0,
+        "weighted_percent": 9.4
+      },
+      {
+        "level": "Mexican American",
+        "n": 385,
+        "percent": 6.7,
+        "weighted_percent": 7.1
+      },
+      {
+        "level": "Other/Multi",
+        "n": 372,
+        "percent": 6.5,
+        "weighted_percent": 6.1
+      },
+      {
+        "level": "NH Asian",
+        "n": 322,
+        "percent": 5.6,
+        "weighted_percent": 6.1
+      }
+    ],
+    "freq_bp_med": [
+      {
+        "level": "No",
+        "n": 3941,
+        "percent": 68.3,
+        "weighted_percent": 74.8
+      },
+      {
+        "level": "Yes",
+        "n": 1818,
+        "percent": 31.5,
+        "weighted_percent": 25.1
+      },
+      {
+        "level": "Missing",
+        "n": 7,
+        "percent": 0.1,
+        "weighted_percent": 0.1
+      }
+    ],
+    "sbp_by_bmi": [
+      {
+        "bmi_cat": "Underweight",
+        "n": 77,
+        "mean_SBP": 115.71,
+        "sd_SBP": 23.02,
+        "median_SBP": 110.0,
+        "IQR_SBP": 18.0,
+        "weighted_mean_SBP": 112.34,
+        "mean_DBP": 69.42,
+        "pct_high_bp": 22.08,
+        "mean_age": 49.64
+      },
+      {
+        "bmi_cat": "Normal",
+        "n": 1470,
+        "mean_SBP": 121.97,
+        "sd_SBP": 18.67,
+        "median_SBP": 118.67,
+        "IQR_SBP": 21.83,
+        "weighted_mean_SBP": 119.5,
+        "mean_DBP": 72.07,
+        "pct_high_bp": 33.2,
+        "mean_age": 52.46
+      },
+      {
+        "bmi_cat": "Overweight",
+        "n": 1858,
+        "mean_SBP": 123.42,
+        "sd_SBP": 17.82,
+        "median_SBP": 121.0,
+        "IQR_SBP": 22.67,
+        "weighted_mean_SBP": 121.24,
+        "mean_DBP": 74.01,
+        "pct_high_bp": 40.9,
+        "mean_age": 55.05
+      },
+      {
+        "bmi_cat": "Obese",
+        "n": 2361,
+        "mean_SBP": 123.49,
+        "sd_SBP": 17.43,
+        "median_SBP": 121.67,
+        "IQR_SBP": 21.67,
+        "weighted_mean_SBP": 122.68,
+        "mean_DBP": 77.33,
+        "pct_high_bp": 48.75,
+        "mean_age": 54.32
+      }
+    ],
+    "sbp_by_sex": [
+      {
+        "sex": "Female",
+        "n": 3147,
+        "mean_SBP": 121.08,
+        "sd_SBP": 18.82,
+        "median_SBP": 117.67,
+        "IQR_SBP": 23.67,
+        "weighted_mean_SBP": 118.81,
+        "mean_DBP": 74.3,
+        "pct_high_bp": 39.75,
+        "mean_age": 53.92
+      },
+      {
+        "sex": "Male",
+        "n": 2619,
+        "mean_SBP": 125.25,
+        "sd_SBP": 16.67,
+        "median_SBP": 123.0,
+        "IQR_SBP": 19.33,
+        "weighted_mean_SBP": 123.73,
+        "mean_DBP": 75.43,
+        "pct_high_bp": 44.48,
+        "mean_age": 54.13
+      }
+    ],
+    "sbp_by_bmi_sex": [
+      {
+        "sex": "Female",
+        "bmi_cat": "Underweight",
+        "n": 56,
+        "mean_SBP": 115.68,
+        "sd_SBP": 22.27,
+        "median_SBP": 110.67,
+        "IQR_SBP": 20.5,
+        "weighted_mean_SBP": 112.54,
+        "mean_DBP": 69.44,
+        "pct_high_bp": 23.21,
+        "mean_age": 51.12
+      },
+      {
+        "sex": "Female",
+        "bmi_cat": "Normal",
+        "n": 829,
+        "mean_SBP": 119.42,
+        "sd_SBP": 18.95,
+        "median_SBP": 115.33,
+        "IQR_SBP": 23.0,
+        "weighted_mean_SBP": 116.73,
+        "mean_DBP": 71.15,
+        "pct_high_bp": 30.16,
+        "mean_age": 52.58
+      },
+      {
+        "sex": "Female",
+        "bmi_cat": "Overweight",
+        "n": 901,
+        "mean_SBP": 121.72,
+        "sd_SBP": 18.96,
+        "median_SBP": 118.67,
+        "IQR_SBP": 24.67,
+        "weighted_mean_SBP": 119.37,
+        "mean_DBP": 73.23,
+        "pct_high_bp": 39.73,
+        "mean_age": 55.04
+      },
+      {
+        "sex": "Female",
+        "bmi_cat": "Obese",
+        "n": 1361,
+        "mean_SBP": 121.9,
+        "sd_SBP": 18.41,
+        "median_SBP": 118.67,
+        "IQR_SBP": 23.0,
+        "weighted_mean_SBP": 120.14,
+        "mean_DBP": 77.13,
+        "pct_high_bp": 46.29,
+        "mean_age": 54.11
+      },
+      {
+        "sex": "Male",
+        "bmi_cat": "Underweight",
+        "n": 21,
+        "mean_SBP": 115.79,
+        "sd_SBP": 25.51,
+        "median_SBP": 110.0,
+        "IQR_SBP": 16.0,
+        "weighted_mean_SBP": 111.95,
+        "mean_DBP": 69.37,
+        "pct_high_bp": 19.05,
+        "mean_age": 45.67
+      },
+      {
+        "sex": "Male",
+        "bmi_cat": "Normal",
+        "n": 641,
+        "mean_SBP": 125.27,
+        "sd_SBP": 17.79,
+        "median_SBP": 122.0,
+        "IQR_SBP": 19.67,
+        "weighted_mean_SBP": 122.89,
+        "mean_DBP": 73.26,
+        "pct_high_bp": 37.13,
+        "mean_age": 52.3
+      },
+      {
+        "sex": "Male",
+        "bmi_cat": "Overweight",
+        "n": 957,
+        "mean_SBP": 125.02,
+        "sd_SBP": 16.53,
+        "median_SBP": 123.0,
+        "IQR_SBP": 20.33,
+        "weighted_mean_SBP": 122.76,
+        "mean_DBP": 74.75,
+        "pct_high_bp": 42.01,
+        "mean_age": 55.05
+      },
+      {
+        "sex": "Male",
+        "bmi_cat": "Obese",
+        "n": 1000,
+        "mean_SBP": 125.66,
+        "sd_SBP": 15.77,
+        "median_SBP": 124.33,
+        "IQR_SBP": 18.0,
+        "weighted_mean_SBP": 125.43,
+        "mean_DBP": 77.61,
+        "pct_high_bp": 52.1,
+        "mean_age": 54.59
+      }
+    ],
+    "sbp_by_bmi_no_meds": [
+      {
+        "bmi_cat": "Underweight",
+        "n": 71,
+        "mean_SBP": 112.46,
+        "sd_SBP": 19.4,
+        "median_SBP": 109.0,
+        "IQR_SBP": 12.67,
+        "weighted_mean_SBP": 110.45,
+        "mean_DBP": 68.57,
+        "pct_high_bp": 15.49,
+        "mean_age": 48.01
+      },
+      {
+        "bmi_cat": "Normal",
+        "n": 1182,
+        "mean_SBP": 118.69,
+        "sd_SBP": 16.33,
+        "median_SBP": 116.17,
+        "IQR_SBP": 18.67,
+        "weighted_mean_SBP": 117.02,
+        "mean_DBP": 71.5,
+        "pct_high_bp": 26.06,
+        "mean_age": 48.7
+      },
+      {
+        "bmi_cat": "Overweight",
+        "n": 1310,
+        "mean_SBP": 120.19,
+        "sd_SBP": 16.36,
+        "median_SBP": 118.33,
+        "IQR_SBP": 19.67,
+        "weighted_mean_SBP": 118.52,
+        "mean_DBP": 73.76,
+        "pct_high_bp": 33.05,
+        "mean_age": 50.63
+      },
+      {
+        "bmi_cat": "Obese",
+        "n": 1378,
+        "mean_SBP": 119.98,
+        "sd_SBP": 15.47,
+        "median_SBP": 118.5,
+        "IQR_SBP": 19.0,
+        "weighted_mean_SBP": 119.54,
+        "mean_DBP": 77.63,
+        "pct_high_bp": 43.76,
+        "mean_age": 48.0
+      }
+    ]
+  }
+}

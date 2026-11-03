@@ -1,0 +1,7 @@
+criterion,remaining,excluded
+All DEMO participants,11933,0
+Age >= 20,7809,4124
+Examined at MEC (RIDSTATR = 2),6064,1745
+Not pregnant at exam,6023,41
+BMI available,5929,94
+>= 1 valid systolic reading,5766,163

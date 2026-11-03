@@ -1,0 +1,3 @@
+sex,n,mean_SBP,sd_SBP,median_SBP,IQR_SBP,weighted_mean_SBP,mean_DBP,pct_high_bp,mean_age
+Female,3147,121.08,18.82,117.67,23.67,118.81,74.3,39.75,53.92
+Male,2619,125.25,16.67,123.0,19.33,123.73,75.43,44.48,54.13

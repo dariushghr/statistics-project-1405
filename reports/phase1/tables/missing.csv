@@ -1,0 +1,8 @@
+variable,missing,percent,of_n
+BMI,94,1.6,6023
+SBP reading 1,199,3.3,6023
+SBP reading 2,206,3.4,6023
+SBP reading 3,219,3.6,6023
+SBP (mean of available),199,3.3,6023
+BPQ150 (raw),3714,61.7,6023
+BP medication (recoded),7,0.1,6023

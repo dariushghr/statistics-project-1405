@@ -1,0 +1,8 @@
+quantity,unweighted,weighted,difference
+Mean BMI (kg/m2),29.73,29.61,-0.12
+Mean systolic BP (mmHg),122.97,121.24,-1.73
+Mean age (y),54.02,49.05,-4.97
+% obese (BMI >= 30),40.95,40.14,-0.81
+% measured BP >= 130/80,41.9,38.83,-3.07
+% taking BP medication,31.57,25.11,-6.46
+% aged 60-80,46.05,31.45,-14.6

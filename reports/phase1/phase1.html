@@ -1,0 +1,180 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<title>گزارش فاز اول</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: Vazirmatn, Damascus, Tahoma, sans-serif; font-size: 10.5pt; line-height: 1.75; color:#1a1a1a; }
+h1 { font-size: 18pt; text-align:center; margin-bottom:2px; }
+.sub { text-align:center; color:#555; margin-top:0; }
+h2 { break-after: avoid; font-size: 13pt; border-bottom: 1px solid #999; padding-bottom: 2px; margin-top: 22px; }
+table { border-collapse: collapse; margin: 8px auto 14px; font-size: 9pt; direction:ltr; page-break-inside: avoid; }
+caption { caption-side: top; font-weight:700; padding-bottom:4px; direction: rtl; }
+th, td { border-bottom: 1px solid #ccc; padding: 3px 8px; text-align: center; }
+thead th { border-bottom: 1.5px solid #333; border-top: 1.5px solid #333; }
+figure { text-align:center; margin: 10px 0 16px; page-break-inside: avoid; }
+figure img { width: 82%; }
+figcaption { font-size: 9pt; color:#444; }
+code { direction:ltr; unicode-bidi: embed; font-family: Menlo, monospace; font-size: 9pt; }
+.box { background:#f4f6f8; border:1px solid #d5dbe1; border-radius:6px; padding: 8px 12px; }
+ul, ol { padding-right: 20px; }
+</style></head><body>
+
+<h1>گزارش فاز اول: شناخت مطالعه، داده و آمار توصیفی</h1>
+<p class="sub">شاخص توده‌ی بدنی و فشارخون سیستولیک در بزرگسالان آمریکایی — NHANES 2021–2023 (مسیر الف)</p>
+
+<div class="box"><b>خلاصه.</b> چهار فایل عمومی NHANES دوره‌ی ۲۰۲۱–۲۰۲۳ با شناسه‌ی <code>SEQN</code> ادغام شد و جمعیت تحلیلی شامل
+<b>5,766</b> بزرگسال ۲۰ سال به بالای معاینه‌شده و غیرباردار با BMI و فشار سیستولیک معتبر تعریف شد. میانه‌ی BMI 28.4 kg/m²
+است و 40.9٪ نمونه چاق‌اند (BMI ≥ 30). میانگین فشار سیستولیک 122.97 mmHg (انحراف معیار 17.99) است.
+در مقایسه‌ی توصیفی، میانگین فشار سیستولیک از گروه کم‌وزن (115.71) به گروه نرمال (121.97)
+و اضافه‌وزن (123.42) بالا می‌رود ولی بین اضافه‌وزن و چاق (123.49) تقریباً ثابت است. در مقابل، درصد فشار
+اندازه‌گیری‌شده‌ی ≥130/80 به‌طور پیوسته از 22.08٪ به 48.75٪ می‌رسد. مردان در هر گروه BMI به‌جز
+کم‌وزن فشار سیستولیک بالاتری دارند. وزن‌دهی سهم افراد ۶۰ سال به بالا را از 46.05٪ به 31.45٪ تغییر می‌دهد.</div>
+
+<h2>۱. منشأ داده و سازوکار جمع‌آوری</h2>
+<p>NHANES (National Health and Nutrition Examination Survey) پیمایش ملی سلامت و تغذیه‌ی ایالات متحده است که توسط CDC/NCHS اجرا
+می‌شود. دوره‌ی مورد استفاده اوت ۲۰۲۱ تا اوت ۲۰۲۳ است (پسوند فایل <code>_L</code>). داده‌ها از دو بخش می‌آیند: <b>مصاحبه‌ی خانگی</b>
+(جمعیت‌شناختی و سابقه‌ی فشار خون) و <b>معاینه در مرکز معاینه‌ی سیار (MEC)</b> (قد، وزن و فشار خون). BMI از قد و وزن اندازه‌گیری‌شده
+محاسبه شده و خوداظهاری نیست. فشار خون با دستگاه اسیلومتریک و سه بار پشت‌سرهم اندازه‌گیری شده است. داده حاصل یک
+<b>پیمایش مقطعی با نمونه‌گیری احتمالی</b> است؛ هیچ مداخله‌ای روی BMI انجام نشده، پس مطالعه‌ی ما <b>مشاهده‌ای</b> است. همه‌ی
+فایل‌ها عمومی‌اند و محدودیت دسترسی ندارند.</p>
+
+<h2>۲. واحد مشاهده و ساختار داده (الف۱)</h2>
+<p>در همه‌ی فایل‌ها هر ردیف یک <b>شرکت‌کننده</b> است و <code>SEQN</code> شناسه‌ی یکتای اوست (0 شناسه‌ی تکراری). تنها
+تکرار در سطح فرد، سه قرائت فشار خون است که در ستون‌های جداگانه ذخیره شده‌اند؛ میانگین قرائت‌های موجود به‌عنوان فشار فرد
+به کار رفت. افراد در سطح بالاتر داخل خانوار و واحدهای نمونه‌گیری (PSU) قرار دارند که برای برآورد واریانس در فاز سوم مهم است.
+فایل‌ها با <i>left join</i> یک‌به‌یک روی <code>DEMO_L</code> ادغام شدند:</p>
+<table><caption>جدول ۱. ادغام فایل‌ها با کلید SEQN</caption><thead><tr><th>Step</th><th>Rows after merge</th><th>Rows in file</th><th>Matched in DEMO</th></tr></thead><tbody><tr><td>DEMO_L (base)</td><td>11,933</td><td>—</td><td>—</td></tr><tr><td>+ BMX_L</td><td>11,933</td><td>8,860</td><td>8,860</td></tr><tr><td>+ BPXO_L</td><td>11,933</td><td>7,801</td><td>7,801</td></tr><tr><td>+ BPQ_L</td><td>11,933</td><td>8,501</td><td>8,501</td></tr></tbody></table>
+<p>تعداد ردیف‌ها پس از هر ادغام ثابت ماند و همه‌ی ردیف‌های هر فایل در <code>DEMO_L</code> پیدا شدند. BMI و فشار خون فقط برای
+افراد معاینه‌شده و پرسش‌نامه‌ی فشار خون فقط برای افراد ۱۶ سال به بالا وجود دارد؛ به همین دلیل فایل‌ها ردیف کمتری دارند.</p>
+
+<h2>۳. نمونه‌گیری، انتخاب و قابلیت تعمیم (الف۲)</h2>
+<p>NHANES از <b>نمونه‌گیری احتمالی چندمرحله‌ای</b> استفاده می‌کند: شهرستان‌ها (PSU)، بخش‌هایی از آن‌ها، خانوارها و در نهایت افراد.
+برخی گروه‌ها (سالمندان، سیاه‌پوستان، آسیایی‌تبارها و هیسپانیک‌ها) عمداً <b>بیش‌نمونه‌گیری</b> می‌شوند. پس احتمال انتخاب افراد یکسان
+نیست و <b>نمونه‌ی خام نماینده‌ی جمعیت نیست</b>.</p>
+<ul>
+<li><code>WTMEC2YR</code>: وزن معاینه‌ی MEC. چون BMI و فشار خون هر دو در MEC اندازه‌گیری شده‌اند، این وزن مناسب است. وزن هر فرد
+تقریباً تعداد افراد جمعیت را نشان می‌دهد که او نماینده‌شان است؛ معکوس احتمال انتخاب، تعدیل‌شده برای عدم پاسخ و هم‌خوانی
+با سرشماری. فردی از گروه بیش‌نمونه‌گیری‌شده وزن کمتری دارد.</li>
+<li><code>SDMVSTRA</code> و <code>SDMVPSU</code>: طبقه و PSU مجازی برای برآورد درست خطای معیار (فاز سوم).</li>
+</ul>
+<p>هیچ فردی در جمعیت تحلیلی وزن صفر ندارد (0 مورد). با وزن‌دهی، نتایج قابل تعمیم به بزرگسالان غیرنهادی
+آمریکا در ۲۰۲۱–۲۰۲۳ هستند، ولی فقط برای <b>توصیف و ارتباط</b>، نه برای ادعای علّی.</p>
+
+<h2>۴. تعریف جمعیت تحلیلی (الف۴)</h2>
+<table><caption>جدول ۲. جریان انتخاب نمونه</caption><thead><tr><th>Inclusion criterion</th><th>Remaining</th><th>Excluded</th></tr></thead><tbody><tr><td>All DEMO participants</td><td>11,933</td><td>0</td></tr><tr><td>Age >= 20</td><td>7,809</td><td>4,124</td></tr><tr><td>Examined at MEC (RIDSTATR = 2)</td><td>6,064</td><td>1,745</td></tr><tr><td>Not pregnant at exam</td><td>6,023</td><td>41</td></tr><tr><td>BMI available</td><td>5,929</td><td>94</td></tr><tr><td>>= 1 valid systolic reading</td><td>5,766</td><td>163</td></tr></tbody></table>
+<p>سؤال درباره‌ی بزرگسالان است (۲۰ سال به بالا، که برای آن‌ها دسته‌بندی بزرگسالان BMI معتبر است). BMI و فشار خون فقط برای
+افراد معاینه‌شده موجود است. زنان باردار (41 نفر) حذف شدند چون بارداری هم وزن و هم فشار خون را به‌طور فیزیولوژیک
+تغییر می‌دهد. مصرف داروی فشار خون معیار حذف <b>نیست</b>؛ مقایسه‌ها یک بار هم بدون مصرف‌کنندگان دارو گزارش شده‌اند.
+بزرگ‌ترین حذف (1,745 نفر، 22.3٪ بزرگسالان) مربوط به افرادی است که مصاحبه شده ولی
+معاینه نشده‌اند؛ وزن MEC تا حدی این عدم پاسخ را جبران می‌کند.</p>
+
+<h2>۵. طبقه‌بندی متغیرها</h2>
+<table><caption>جدول ۳. متغیرهای اصلی، نوع و نقش</caption>
+<thead><tr><th>Variable</th><th>NHANES name</th><th>Type</th><th>Role</th><th>Summary / plot</th></tr></thead><tbody>
+<tr><td>Systolic BP (mmHg)</td><td>BPXOSY1–3</td><td>Quantitative, continuous</td><td>Response</td><td>Mean, SD, median, IQR; histogram, boxplot</td></tr>
+<tr><td>BMI (kg/m²)</td><td>BMXBMI</td><td>Quantitative, continuous</td><td>Main explanatory</td><td>Median, IQR; histogram</td></tr>
+<tr><td>BMI category</td><td>derived (18.5 / 25 / 30)</td><td>Ordinal (4 levels)</td><td>Grouping</td><td>Frequency table, boxplot</td></tr>
+<tr><td>Sex</td><td>RIAGENDR</td><td>Nominal (binary)</td><td>Effect modifier</td><td>Frequency table</td></tr>
+<tr><td>Age (y)</td><td>RIDAGEYR</td><td>Quantitative (top-coded at 80)</td><td>Confounder</td><td>Mean, SD</td></tr>
+<tr><td>Age group</td><td>derived</td><td>Ordinal</td><td>Grouping</td><td>Frequency table</td></tr>
+<tr><td>Race/ethnicity</td><td>RIDRETH3</td><td>Nominal</td><td>Covariate</td><td>Frequency table</td></tr>
+<tr><td>Diastolic BP (mmHg)</td><td>BPXODI1–3</td><td>Quantitative, continuous</td><td>Secondary</td><td>Mean</td></tr>
+<tr><td>Measured BP ≥ 130/80</td><td>derived</td><td>Binary</td><td>Secondary response</td><td>Proportion</td></tr>
+<tr><td>BP medication</td><td>BPQ150 / BPQ020</td><td>Binary</td><td>Confounder / stratifier</td><td>Frequency table</td></tr>
+</tbody></table>
+<p>نوع متغیر روش‌های بعدی را تعیین می‌کند. BMI و فشار سیستولیک کمی پیوسته و چوله به راست‌اند، پس هم میانگین و هم میانه گزارش
+می‌شوند و برای نمایش توزیع هیستوگرام به کار رفت. دسته‌ی BMI ترتیبی است و فقط فراوانی و مقایسه‌ی گروهی برایش معنا دارد.
+برای متغیرهای اسمی (جنس، نژاد) فقط فراوانی و درصد گزارش می‌شود.</p>
+
+<h2>۶. ممیزی کیفیت داده</h2>
+<table><caption>جدول ۴. داده‌ی گمشده در بزرگسالان معاینه‌شده‌ی غیرباردار</caption><thead><tr><th>Variable</th><th>Missing</th><th>%</th><th>of n</th></tr></thead><tbody><tr><td>BMI</td><td>94</td><td>1.6</td><td>6,023</td></tr><tr><td>SBP reading 1</td><td>199</td><td>3.3</td><td>6,023</td></tr><tr><td>SBP reading 2</td><td>206</td><td>3.4</td><td>6,023</td></tr><tr><td>SBP reading 3</td><td>219</td><td>3.6</td><td>6,023</td></tr><tr><td>SBP (mean of available)</td><td>199</td><td>3.3</td><td>6,023</td></tr><tr><td>BPQ150 (raw)</td><td>3,714</td><td>61.7</td><td>6,023</td></tr><tr><td>BP medication (recoded)</td><td>7</td><td>0.1</td><td>6,023</td></tr></tbody></table>
+<table><caption>جدول ۵. مقایسه‌ی افراد با و بدون داده‌ی گمشده</caption><thead><tr><th>Missing BMI or SBP</th><th>n</th><th>Mean age</th><th>% female</th></tr></thead><tbody><tr><td>0</td><td>5,766</td><td>54</td><td>54.6</td></tr><tr><td>1</td><td>257</td><td>53.9</td><td>60.7</td></tr></tbody></table>
+<ol>
+<li><b>داده‌ی گمشده:</b> 257 نفر (۴٫۳٪) BMI یا فشار سیستولیک ندارند. سن آن‌ها با بقیه تقریباً یکسان است
+(53.9 در برابر 54.0) ولی سهم زنان در آن‌ها بیشتر است (60.7٪ در برابر 54.6٪). پس گمشدگی
+احتمالاً کاملاً تصادفی نیست، ولی چون سهم آن کم است، حذف آن‌ها اثر کوچکی دارد.</li>
+<li><b>پرش منطقی در پرسش‌نامه:</b> <code>BPQ150</code> (مصرف دارو) فقط از کسانی پرسیده می‌شود که گفته‌اند فشار خون بالا دارند
+(<code>BPQ020=1</code>). در داده‌ی خام ۶۲٪ آن خالی است، ولی برای <code>BPQ020=2</code> منطقاً «دارو مصرف نمی‌کند» است و صفر گذاشته شد.
+پس از این اصلاح فقط ۰٫۱٪ گمشده باقی ماند.</li>
+<li><b>کدهای ویژه:</b> کد ۷ (امتناع) و ۹ (نمی‌دانم) در <code>BPQ150</code> برای 3 نفر دیده شد و به گمشده تبدیل شد.</li>
+<li><b>مقادیر حدی:</b> BMI بین 11.1 و 68.9 است؛ 3 نفر BMI کمتر از ۱۵ و 13 نفر BMI ۶۰ یا بیشتر دارند. این مقادیر
+نادر ولی از نظر بالینی ممکن‌اند و از اندازه‌گیری مستقیم آمده‌اند، پس حذف نشدند. فشار سیستولیک بین 70 و 215 mmHg است.
+در هیچ فردی دیاستولیک بزرگ‌تر یا مساوی سیستولیک نیست (0 مورد).</li>
+<li><b>تعداد قرائت فشار:</b> 5,746 نفر سه، 15 نفر دو و 5 نفر یک قرائت دارند. در 152 نفر
+اختلاف بیشینه و کمینه‌ی قرائت‌ها بیش از ۲۰ mmHg است؛ این رایج است و حذف نشد.</li>
+<li><b>سقف‌گذاری سن:</b> سن ۸۰ یعنی «۸۰ یا بیشتر» (308 نفر). میانگین سن کمی کم‌برآورد است.</li>
+<li><b>تکرار:</b> هیچ ردیف یا شناسه‌ی تکراری وجود ندارد.</li>
+</ol>
+
+<h2>۷. جدول‌های فراوانی و توزیع تجربی</h2>
+<table><caption>جدول ۶. دسته‌های BMI</caption><thead><tr><th>BMI category</th><th>n</th><th>Sample %</th><th>Weighted %</th></tr></thead><tbody><tr><td>Underweight</td><td>77</td><td>1.3</td><td>1.4</td></tr><tr><td>Normal</td><td>1,470</td><td>25.5</td><td>26.1</td></tr><tr><td>Overweight</td><td>1,858</td><td>32.2</td><td>32.3</td></tr><tr><td>Obese</td><td>2,361</td><td>40.9</td><td>40.1</td></tr></tbody></table>
+<table><caption>جدول ۷. جنس</caption><thead><tr><th>Sex</th><th>n</th><th>Sample %</th><th>Weighted %</th></tr></thead><tbody><tr><td>Female</td><td>3,147</td><td>54.6</td><td>50.7</td></tr><tr><td>Male</td><td>2,619</td><td>45.4</td><td>49.3</td></tr></tbody></table>
+<table><caption>جدول ۸. گروه سنی</caption><thead><tr><th>Age group</th><th>n</th><th>Sample %</th><th>Weighted %</th></tr></thead><tbody><tr><td>20-39</td><td>1,444</td><td>25</td><td>34.5</td></tr><tr><td>40-59</td><td>1,667</td><td>28.9</td><td>34.1</td></tr><tr><td>60-80</td><td>2,655</td><td>46</td><td>31.5</td></tr></tbody></table>
+<table><caption>جدول ۹. نژاد/قومیت</caption><thead><tr><th>Race/ethnicity</th><th>n</th><th>Sample %</th><th>Weighted %</th></tr></thead><tbody><tr><td>NH White</td><td>3,434</td><td>59.6</td><td>60.8</td></tr><tr><td>NH Black</td><td>679</td><td>11.8</td><td>10.6</td></tr><tr><td>Other Hispanic</td><td>574</td><td>10</td><td>9.4</td></tr><tr><td>Mexican American</td><td>385</td><td>6.7</td><td>7.1</td></tr><tr><td>Other/Multi</td><td>372</td><td>6.5</td><td>6.1</td></tr><tr><td>NH Asian</td><td>322</td><td>5.6</td><td>6.1</td></tr></tbody></table>
+<table><caption>جدول ۱۰. مصرف داروی فشار خون</caption><thead><tr><th>Taking BP medication</th><th>n</th><th>Sample %</th><th>Weighted %</th></tr></thead><tbody><tr><td>No</td><td>3,941</td><td>68.3</td><td>74.8</td></tr><tr><td>Yes</td><td>1,818</td><td>31.5</td><td>25.1</td></tr><tr><td>Missing</td><td>7</td><td>0.1</td><td>0.1</td></tr></tbody></table>
+<p><b>الگوها:</b> حدود سه‌چهارم نمونه اضافه‌وزن یا چاق‌اند و چاقی شایع‌ترین دسته است (40.9٪). گروه کم‌وزن فقط
+77 نفر است؛ میانگین‌های این گروه ناپایدارند و باید با احتیاط تفسیر شوند. وزن‌دهی سهم دسته‌های BMI را تقریباً
+تغییر نمی‌دهد، ولی سهم سالمندان را از ۴۶٪ به ۳۱٪ کاهش می‌دهد؛ یعنی سالمندان بیش‌نمونه‌گیری شده‌اند.</p>
+
+<h2>۸. مرکز و پراکندگی</h2>
+<table><caption>جدول ۱۱. خلاصه‌ی متغیرهای کمی (نمونه‌ی وزن‌دهی‌نشده)</caption><thead><tr><th>Variable</th><th>n</th><th>Mean</th><th>SD</th><th>Median</th><th>Q1</th><th>Q3</th><th>IQR</th><th>Min</th><th>Max</th><th>Skew</th></tr></thead><tbody><tr><td>BMI (kg/m2)</td><td>5,766</td><td>29.73</td><td>7.15</td><td>28.4</td><td>24.7</td><td>33.5</td><td>8.8</td><td>11.1</td><td>68.9</td><td>1.11</td></tr><tr><td>Systolic BP (mmHg)</td><td>5,766</td><td>122.97</td><td>17.99</td><td>120.67</td><td>110.67</td><td>132.67</td><td>22</td><td>70</td><td>215</td><td>0.9</td></tr><tr><td>Diastolic BP (mmHg)</td><td>5,766</td><td>74.82</td><td>10.95</td><td>74</td><td>67.33</td><td>81.33</td><td>14</td><td>34</td><td>139</td><td>0.46</td></tr><tr><td>Age (y)</td><td>5,766</td><td>54.02</td><td>17.03</td><td>58</td><td>39</td><td>68</td><td>29</td><td>20</td><td>80</td><td>-0.3</td></tr></tbody></table>
+<ul>
+<li><b>BMI:</b> چولگی به راست (1.11) دارد و میانگین (29.73) از میانه (28.4) بزرگ‌تر است. میانه و IQR (8.8) برای
+توصیف فرد معمولی مناسب‌ترند چون به BMIهای بسیار بالا حساس نیستند.</li>
+<li><b>فشار سیستولیک:</b> چولگی به راست (0.9) دارد؛ میانگین 122.97 و میانه 120.67. هر دو گزارش می‌شوند: میانه برای
+توصیف، و میانگین و انحراف معیار برای روش‌های فاز سوم و چهارم (مقایسه‌ی میانگین و رگرسیون).</li>
+<li><b>سن:</b> کمی چوله به چپ است و به دلیل سقف ۸۰، بیشینه و میانگین آن دقیق نیست. برای متغیرهای اسمی میانگین و انحراف معیار معنا ندارد.</li>
+</ul>
+
+<h2>۹. مصورسازی</h2>
+<figure><img src="../../figures/fig1_bmi_hist.png"><figcaption>نمودار ۱. توزیع BMI با مرزهای دسته‌بندی؛ چولگی به راست و تمرکز بین ۲۵ تا ۳۵.</figcaption></figure>
+<figure><img src="../../figures/fig2_sbp_hist.png"><figcaption>نمودار ۲. توزیع فشار سیستولیک با میانگین و میانه؛ چولگی به راست.</figcaption></figure>
+<figure><img src="../../figures/fig3_sbp_by_bmi_sex_box.png"><figcaption>نمودار ۳. فشار سیستولیک بر حسب دسته‌ی BMI و جنس. همپوشانی جعبه‌ها زیاد است؛ مردان در دسته‌های نرمال تا چاق بالاترند.</figcaption></figure>
+<figure><img src="../../figures/fig4_bmi_sbp_hexbin.png"><figcaption>نمودار ۴. نمودار شش‌ضلعی BMI و فشار سیستولیک به‌جای نمودار پراکنش (برای جلوگیری از هم‌پوشانی ۵۷۰۰ نقطه)، همراه با میانگین فشار در بازه‌های BMI به تفکیک جنس.</figcaption></figure>
+<figure><img src="../../figures/fig5_sbp_by_age_sex.png"><figcaption>نمودار ۵. میانگین فشار سیستولیک بر حسب سن و جنس. محور از ۱۰۰ شروع می‌شود (در عنوان ذکر شده).</figcaption></figure>
+<figure><img src="../../figures/fig6_bmi_raw_vs_weighted.png"><figcaption>نمودار ۶. سهم دسته‌های BMI در نمونه و پس از وزن‌دهی.</figcaption></figure>
+
+<h2>۱۰. مقایسه‌ی توصیفی اولیه</h2>
+<table><caption>جدول ۱۲. فشار سیستولیک بر حسب دسته‌ی BMI</caption><thead><tr><th>BMI category</th><th>n</th><th>Mean SBP</th><th>SD</th><th>Median</th><th>IQR</th><th>Weighted mean</th><th>Mean DBP</th><th>% ≥130/80</th><th>Mean age</th></tr></thead><tbody><tr><td>Underweight</td><td>77</td><td>115.71</td><td>23.02</td><td>110</td><td>18</td><td>112.34</td><td>69.42</td><td>22.08</td><td>49.64</td></tr><tr><td>Normal</td><td>1,470</td><td>121.97</td><td>18.67</td><td>118.67</td><td>21.83</td><td>119.5</td><td>72.07</td><td>33.2</td><td>52.46</td></tr><tr><td>Overweight</td><td>1,858</td><td>123.42</td><td>17.82</td><td>121</td><td>22.67</td><td>121.24</td><td>74.01</td><td>40.9</td><td>55.05</td></tr><tr><td>Obese</td><td>2,361</td><td>123.49</td><td>17.43</td><td>121.67</td><td>21.67</td><td>122.68</td><td>77.33</td><td>48.75</td><td>54.32</td></tr></tbody></table>
+<table><caption>جدول ۱۳. فشار سیستولیک بر حسب جنس و دسته‌ی BMI</caption><thead><tr><th>Sex</th><th>BMI category</th><th>n</th><th>Mean SBP</th><th>SD</th><th>Median</th><th>IQR</th><th>Weighted mean</th><th>Mean DBP</th><th>% ≥130/80</th><th>Mean age</th></tr></thead><tbody><tr><td>Female</td><td>Underweight</td><td>56</td><td>115.68</td><td>22.27</td><td>110.67</td><td>20.5</td><td>112.54</td><td>69.44</td><td>23.21</td><td>51.12</td></tr><tr><td>Female</td><td>Normal</td><td>829</td><td>119.42</td><td>18.95</td><td>115.33</td><td>23</td><td>116.73</td><td>71.15</td><td>30.16</td><td>52.58</td></tr><tr><td>Female</td><td>Overweight</td><td>901</td><td>121.72</td><td>18.96</td><td>118.67</td><td>24.67</td><td>119.37</td><td>73.23</td><td>39.73</td><td>55.04</td></tr><tr><td>Female</td><td>Obese</td><td>1,361</td><td>121.9</td><td>18.41</td><td>118.67</td><td>23</td><td>120.14</td><td>77.13</td><td>46.29</td><td>54.11</td></tr><tr><td>Male</td><td>Underweight</td><td>21</td><td>115.79</td><td>25.51</td><td>110</td><td>16</td><td>111.95</td><td>69.37</td><td>19.05</td><td>45.67</td></tr><tr><td>Male</td><td>Normal</td><td>641</td><td>125.27</td><td>17.79</td><td>122</td><td>19.67</td><td>122.89</td><td>73.26</td><td>37.13</td><td>52.3</td></tr><tr><td>Male</td><td>Overweight</td><td>957</td><td>125.02</td><td>16.53</td><td>123</td><td>20.33</td><td>122.76</td><td>74.75</td><td>42.01</td><td>55.05</td></tr><tr><td>Male</td><td>Obese</td><td>1,000</td><td>125.66</td><td>15.77</td><td>124.33</td><td>18</td><td>125.43</td><td>77.61</td><td>52.1</td><td>54.59</td></tr></tbody></table>
+<table><caption>جدول ۱۴. همان مقایسه در افرادی که داروی فشار خون مصرف نمی‌کنند</caption><thead><tr><th>BMI category</th><th>n</th><th>Mean SBP</th><th>SD</th><th>Median</th><th>IQR</th><th>Weighted mean</th><th>Mean DBP</th><th>% ≥130/80</th><th>Mean age</th></tr></thead><tbody><tr><td>Underweight</td><td>71</td><td>112.46</td><td>19.4</td><td>109</td><td>12.67</td><td>110.45</td><td>68.57</td><td>15.49</td><td>48.01</td></tr><tr><td>Normal</td><td>1,182</td><td>118.69</td><td>16.33</td><td>116.17</td><td>18.67</td><td>117.02</td><td>71.5</td><td>26.06</td><td>48.7</td></tr><tr><td>Overweight</td><td>1,310</td><td>120.19</td><td>16.36</td><td>118.33</td><td>19.67</td><td>118.52</td><td>73.76</td><td>33.05</td><td>50.63</td></tr><tr><td>Obese</td><td>1,378</td><td>119.98</td><td>15.47</td><td>118.5</td><td>19</td><td>119.54</td><td>77.63</td><td>43.76</td><td>48</td></tr></tbody></table>
+<ol>
+<li><b>الگوی BMI:</b> میانگین فشار سیستولیک از کم‌وزن (115.71) تا اضافه‌وزن (123.42) بالا می‌رود ولی
+بین اضافه‌وزن و چاق (123.49) تقریباً تغییر نمی‌کند. با وزن‌دهی، روند صعودی تا چاق ادامه دارد
+(119.5، 121.24، 122.68). در افراد بدون دارو هم همین الگو دیده می‌شود.</li>
+<li><b>شاخص دودویی و فشار دیاستولیک:</b> درصد فشار ≥130/80 با BMI به‌طور پیوسته بالا می‌رود (33.2٪ در نرمال در برابر
+48.75٪ در چاق)، و میانگین دیاستولیک هم از 72.07 به 77.33 می‌رسد. پس بخشی از رابطه‌ی BMI با فشار
+خون در دیاستولیک دیده می‌شود، نه فقط سیستولیک. این نکته در انتخاب پاسخ برای فازهای بعد مهم است.</li>
+<li><b>جنس:</b> میانگین فشار سیستولیک مردان (125.25) از زنان (121.08) بیشتر است. در زنان فشار از نرمال
+(119.42) به چاق (121.9) حدود 2.5 mmHg بالا می‌رود، ولی در مردان تقریباً
+ثابت است (125.27 تا 125.66). این نشانه‌ی توصیفی از تفاوت رابطه در دو جنس است که در فازهای بعد بررسی می‌شود.</li>
+<li><b>سن:</b> سن قوی‌ترین الگو را با فشار دارد (نمودار ۵) و میانگین سن دسته‌های BMI کمی متفاوت است. پس مقایسه‌ی خام BMI
+ممکن است با سن مخدوش شود.</li>
+<li>تفاوت‌های بین گروه‌ها (چند mmHg) در برابر انحراف معیار درون‌گروهی (حدود ۱۸ mmHg) کوچک‌اند. این مقایسه فقط توصیفی است و هیچ
+آزمون، فاصله‌ی اطمینان یا ادعای استنباطی مطرح نمی‌شود.</li>
+</ol>
+
+<h2>۱۱. مقایسه‌ی خلاصه‌ی خام و وزن‌دار (الف۳)</h2>
+<table><caption>جدول ۱۵. خلاصه‌های خام در برابر وزن‌دار</caption><thead><tr><th>Quantity</th><th>Unweighted</th><th>Weighted (WTMEC2YR)</th><th>Weighted − unweighted</th></tr></thead><tbody><tr><td>Mean BMI (kg/m2)</td><td>29.73</td><td>29.61</td><td>-0.12</td></tr><tr><td>Mean systolic BP (mmHg)</td><td>122.97</td><td>121.24</td><td>-1.73</td></tr><tr><td>Mean age (y)</td><td>54.02</td><td>49.05</td><td>-4.97</td></tr><tr><td>% obese (BMI >= 30)</td><td>40.95</td><td>40.14</td><td>-0.81</td></tr><tr><td>% measured BP >= 130/80</td><td>41.9</td><td>38.83</td><td>-3.07</td></tr><tr><td>% taking BP medication</td><td>31.57</td><td>25.11</td><td>-6.46</td></tr><tr><td>% aged 60-80</td><td>46.05</td><td>31.45</td><td>-14.6</td></tr></tbody></table>
+<p>میانگین وزن‌دار با فرمول Σwᵢxᵢ / Σwᵢ محاسبه شد. بزرگ‌ترین تفاوت در سهم افراد ۶۰ سال به بالاست
+(46.05٪ در برابر 31.45٪): سالمندان بیش‌نمونه‌گیری شده‌اند، پس هر سالمند در نمونه نماینده‌ی
+تعداد کمتری از جمعیت است. کمیت‌های وابسته به سن، مثل میانگین فشار سیستولیک (122.97 در برابر
+121.24) و مصرف دارو (31.57٪ در برابر 25.11٪)، در برآورد وزن‌دار
+کمترند. BMI با سن رابطه‌ی ضعیفی دارد و میانگین آن تقریباً تغییر نمی‌کند (29.73 در برابر 29.61).
+نتیجه: میانگین خام فشار خون برآوردی رو به بالا از میانگین جمعیت است. خطای معیار درست این برآوردها در فاز سوم با طبقه و PSU محاسبه می‌شود.</p>
+
+<h2>۱۲. نهایی‌کردن سؤال آماری</h2>
+<div class="box">در بزرگسالان ۲۰ سال به بالای غیرباردار جمعیت غیرنهادی ایالات متحده (NHANES 2021–2023، وزن MEC)، شاخص توده‌ی بدنی با
+فشار خون سیستولیک اندازه‌گیری‌شده چه رابطه‌ای دارد، آیا این رابطه در مردان و زنان متفاوت است، و پس از در نظر گرفتن سن و مصرف
+داروی فشار خون چگونه تغییر می‌کند؟</div>
+<p>نسبت به کارت اولیه سه تغییر داده شد: (۱) زنان باردار به‌طور صریح حذف شدند؛ (۲) سن و مصرف داروی فشار خون (فایل <code>BPQ_L</code>)
+به‌عنوان متغیرهای مخدوش‌کننده اضافه شدند، چون 31.57٪ نمونه دارو مصرف می‌کنند و سن قوی‌ترین الگو را با
+فشار دارد؛ (۳) فشار دیاستولیک و شاخص دودویی ≥130/80 به‌عنوان پاسخ ثانوی نگه داشته می‌شوند، چون الگوی BMI در آن‌ها روشن‌تر است.
+داده برای پاسخ مناسب است: BMI و فشار هر دو عینی و استاندارد اندازه‌گیری شده‌اند، ۹۶٪ بزرگسالان معاینه‌شده هر دو را دارند، حجم نمونه در
+هر جنس و دسته‌ی BMI به‌جز کم‌وزن بزرگ است، و وزن‌ها و طرح نمونه تعمیم به جمعیت را ممکن می‌کنند. محدودیت اصلی طرح مقطعی است
+که اجازه‌ی نتیجه‌گیری علّی نمی‌دهد.</p>
+
+<h2>بازتولیدپذیری</h2>
+<p>همه‌ی اعداد، جدول‌ها و نمودارها با اجرای <code>notebooks/01_phase1_descriptive.ipynb</code> از فایل‌های خام بازتولید می‌شوند
+(دریافت فایل‌ها: <code>scripts/download_data.sh</code>). این گزارش با <code>python src/build_phase1_report.py</code> ساخته می‌شود.</p>
+</body></html>
