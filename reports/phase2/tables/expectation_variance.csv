@@ -1,0 +1,6 @@
+variable,E,Var,SD
+X = SBP (mmHg),122.975,323.684,17.991
+Y = BMI (kg/m2),29.733,51.067,7.146
+Indicator of H,0.551,0.247,0.497
+K (readings >= 130 of 3),0.924,1.647,1.283
+S20 (binomial model),11.026,4.947,2.224

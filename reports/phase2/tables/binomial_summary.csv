@@ -1,0 +1,4 @@
+source,mean,variance,variance / binomial variance
+"Binomial(20, p_hat)",11.026,4.947,1.0
+Random groups,11.024,4.219,0.85
+Age-sorted groups,11.021,19.679,3.98
